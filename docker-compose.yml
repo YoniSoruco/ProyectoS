@@ -1,0 +1,19 @@
+services:
+  postgres-db:
+    image: postgres:15
+    container_name: postgres-auth
+    environment:
+      POSTGRES_USER: user_admin
+      POSTGRES_PASSWORD: mysecretpassword
+      POSTGRES_DB: auth_db
+    ports:
+      - "5432:5432"
+
+  mongo-db:
+    image: mongo:latest
+    container_name: mongo-profiles
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: root
+      MONGO_INITDB_ROOT_PASSWORD: rootpassword
+    ports:
+      - "27017:27017"
